@@ -1,4 +1,4 @@
-> unofficial go2cs C# conversion of go.uber.org/multierr v1.10.0, built on the Go 1.26.12 standard library; not affiliated with or endorsed by Uber Technologies, Inc. or the Go project. Security: the Go standard library this package is built on includes no Go security fixes released after Go 1.26.12; review before any production use.
+> unofficial go2cs C# conversion of go.uber.org/multierr v1.11.0, built on the Go 1.26.12 standard library; not affiliated with or endorsed by Uber Technologies, Inc. or the Go project. Security: the Go standard library this package is built on includes no Go security fixes released after Go 1.26.12; review before any production use.
 
 # `go.uber.org/multierr` — module validation summary
 
@@ -9,9 +9,9 @@ Both sides of every reading were built with `-tags purego,safe,noasm`; the conve
 
 | Package | Matched | Disclosed | Input digest | Proof |
 |:--|--:|--:|:--|:--|
-| `go.uber.org/multierr` | 112 | 0 | `sha256-b4b8c21f452e9e3cc780739f8c6dec170687e559769acbdad4a981a45d669ee2` | [index.md](index.md) |
+| `go.uber.org/multierr` | 123 | 0 | `sha256-cc1545c786414706e4be9a7c30e9f25c69fd9700228e8b38ff3137764b6d2130` | [index.md](index.md) |
 
-**Total: 112 matched · 0 disclosed** across 1 package(s).
+**Total: 123 matched · 0 disclosed** across 1 package(s).
 
 ## Excluded declarations
 

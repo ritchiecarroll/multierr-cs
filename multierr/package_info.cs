@@ -45,7 +45,6 @@ using System.Runtime.CompilerServices;
 [assembly: GoImplement<bytes_package.Buffer, io_package.Writer>(Pointer = true)]
 [assembly: GoImplement<fmt_package.State, io_package.Writer>]
 [assembly: GoImplement<multiError, error>(Pointer = true)]
-[assembly: GoImplement<multiError, errorGroup>(Pointer = true)]
 // </InterfaceImplementations>
 
 // <ImplicitConversions>
@@ -63,8 +62,8 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("go.uber.org/multierr@v1.10.0/error.go", "error.cs", "ACG0AoYAAByCmAAIKIKCAAIUgoKmAAcemqKClKaigqaClJSCgqaCgpS4goKCgpSUuIKCgoLMgoKCgpSmgoKmggAKKqKCgoKmgoKCpoKClKaohJSkpoKUpqSKgsiCgoKmgpS4AAJEogACKoKUpKaChoKChLyCAAJKooqmgpSCAAhKAAEuggACcIIAAiSC")]
-[assembly: GoPositionMap("go.uber.org/multierr@v1.10.0/error_post_go120.go", "error_post_go120.cs", "ABg2gg==")]
+[assembly: GoPositionMap("go.uber.org/multierr@v1.11.0/error.go", "error.cs", "ACK2AoYAAByCmAAIKIIABySigpSmooKmgpSUgoKqgoKCpqaCgpS4goKCgpSUuIKCgoLMgoKCgpSmgoKmggAKKqKCgoKmgoKCpoKClKaohJSkpoKUpqSKgsiCgoKmgpS4AAJEogACKoKUpKaChoKChLyCAAJKooqmgpSCAAhKAAEuggACcIIAAiSC")]
+[assembly: GoPositionMap("go.uber.org/multierr@v1.11.0/error_post_go120.go", "error_post_go120.cs", "ABg2gu6CgqqCgqY=")]
 // </GoSourcePositionMaps>
 
 namespace go.go.uber.org;
@@ -84,6 +83,7 @@ public static partial class multierr_package
 
     // <TypeAccessibility>
     internal partial interface errorGroup {}
+    internal partial interface multipleErrors {}
     internal partial struct inspectResult {}
     [GoBoxViews] internal partial struct multiError {}
     public partial interface Invoker {}
@@ -97,6 +97,7 @@ public static partial class multierr_package
 
     // <ImportInitializers>
     [GoInit] internal static void initᴛᴛimportꓸbytes() => builtin.initPackage(typeof(bytes_package));
+    [GoInit] internal static void initᴛᴛimportꓸerrors() => builtin.initPackage(typeof(errors_package));
     [GoInit] internal static void initᴛᴛimportꓸfmt() => builtin.initPackage(typeof(fmt_package));
     [GoInit] internal static void initᴛᴛimportꓸio() => builtin.initPackage(typeof(io_package));
     [GoInit] internal static void initᴛᴛimportꓸstrings() => builtin.initPackage(typeof(strings_package));
