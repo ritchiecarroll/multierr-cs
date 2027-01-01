@@ -26,21 +26,4 @@ internal static slice<error> Unwrap⁔(/*this*/ ж<multiError> Ꮡmerr) {
     return Ꮡmerr.Errors();
 }
 
-partial interface multipleErrors {
-    slice<error> Unwrap();
-}
-
-internal static partial slice<error> extractErrors(error err) {
-    if (err == nil) {
-        return default;
-    }
-
-    var (eg, ok) = err._<multipleErrors>(ᐧ);
-    if (!ok) {
-        return [err];
-    }
-
-    return appendꓸꓸꓸ((slice<error>)(default), eg.Unwrap());
-}
-
 } // end multierr_package

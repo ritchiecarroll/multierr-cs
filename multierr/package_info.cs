@@ -45,6 +45,7 @@ using System.Runtime.CompilerServices;
 [assembly: GoImplement<bytes_package.Buffer, io_package.Writer>(Pointer = true)]
 [assembly: GoImplement<fmt_package.State, io_package.Writer>]
 [assembly: GoImplement<multiError, error>(Pointer = true)]
+[assembly: GoImplement<multiError, errorGroup>(Pointer = true)]
 // </InterfaceImplementations>
 
 // <ImplicitConversions>
@@ -62,8 +63,8 @@ using System.Runtime.CompilerServices;
 // or has none - golib, the BCL and hand-written conversions - and reports its own C# position.
 
 // <GoSourcePositionMaps>
-[assembly: GoPositionMap("go.uber.org/multierr@v1.11.0/error.go", "error.cs", "ACK2AoYAAByCmAAIKIIABySigpSmooKmgpSUgoKqgoKCpqaCgpS4goKCgpSUuIKCgoLMgoKCgpSmgoKmggAKKqKCgoKmgoKCpoKClKaohJSkpoKUpqSKgsiCgoKmgpS4AAJEogACKoKUpKaChoKChLyCAAJKooqmgpSCAAhKAAEuggACcIIAAiSC")]
-[assembly: GoPositionMap("go.uber.org/multierr@v1.11.0/error_post_go120.go", "error_post_go120.cs", "ABg2gu6CgqqCgqY=")]
+[assembly: GoPositionMap("go.uber.org/multierr@v1.10.0/error.go", "error.cs", "ACG0AoYAAByCmAAIKIKCAAIUgoKmAAcemqKClKaigqaClJSCgqaCgpS4goKCgpSUuIKCgoLMgoKCgpSmgoKmggAKKqKCgoKmgoKCpoKClKaohJSkpoKUpqSKgsiCgoKmgpS4AAJEogACKoKUpKaChoKChLyCAAJKooqmgpSCAAhKAAEuggACcIIAAiSC")]
+[assembly: GoPositionMap("go.uber.org/multierr@v1.10.0/error_post_go120.go", "error_post_go120.cs", "ABg2gg==")]
 // </GoSourcePositionMaps>
 
 namespace go.go.uber.org;
@@ -83,9 +84,8 @@ public static partial class multierr_package
 
     // <TypeAccessibility>
     internal partial interface errorGroup {}
-    internal partial interface multipleErrors {}
     internal partial struct inspectResult {}
-    [GoBoxViews] internal partial struct multiError {}
+    internal partial struct multiError {}
     public partial interface Invoker {}
     // </TypeAccessibility>
 
@@ -97,7 +97,6 @@ public static partial class multierr_package
 
     // <ImportInitializers>
     [GoInit] internal static void initᴛᴛimportꓸbytes() => builtin.initPackage(typeof(bytes_package));
-    [GoInit] internal static void initᴛᴛimportꓸerrors() => builtin.initPackage(typeof(errors_package));
     [GoInit] internal static void initᴛᴛimportꓸfmt() => builtin.initPackage(typeof(fmt_package));
     [GoInit] internal static void initᴛᴛimportꓸio() => builtin.initPackage(typeof(io_package));
     [GoInit] internal static void initᴛᴛimportꓸstrings() => builtin.initPackage(typeof(strings_package));
@@ -123,12 +122,12 @@ public static partial class multierr_package
 // the body's frame as the Go method.
 // <MethodForwarders>
 partial class multierrᴛInvoke {
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] public static error ΔInvoke(this Invoke i) => multierr_package.ΔInvoke⁔(i);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] public static error ΔInvoke(this Invoke i) => multierr_package.ΔInvoke⁔(i);
 }
 partial class multierrᴛmultiError {
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<error> Errors(this ж<multiError> Ꮡmerr) => multierr_package.Errors⁔(Ꮡmerr);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static @string Error(this ж<multiError> Ꮡmerr) => multierr_package.Error⁔(Ꮡmerr);
-    [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void Format(this ref multiError merr, fmt.State f, rune c) => multierr_package.Format⁔(ref merr, f, c);
+    [MethodImpl(MethodImplOptions.NoInlining), StackTraceHidden, DebuggerStepThrough, global::System.Security.DynamicSecurityMethod] internal static void Format(this ref multiError merr, fmt.State f, rune c) => multierr_package.Format⁔(ref merr, f, c);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void writeSingleline(this ref multiError merr, io.Writer w) => multierr_package.writeSingleline⁔(ref merr, w);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static void writeMultiline(this ref multiError merr, io.Writer w) => multierr_package.writeMultiline⁔(ref merr, w);
     [MethodImpl(MethodImplOptions.AggressiveInlining), StackTraceHidden, DebuggerStepThrough] internal static slice<error> Unwrap(this ж<multiError> Ꮡmerr) => multierr_package.Unwrap⁔(Ꮡmerr);

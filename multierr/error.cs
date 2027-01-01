@@ -21,7 +21,6 @@
 namespace go.go.uber.org;
 
 using bytes = bytes_package;
-using errors = errors_package;
 using fmt = fmt_package;
 using io = io_package;
 using strings = strings_package;
@@ -46,14 +45,25 @@ partial interface errorGroup {
     slice<error> Errors();
 }
 
-public static partial slice<error> Errors(error err) {
-    return extractErrors(err);
+public static slice<error> Errors(error err) {
+    if (err == nil) {
+        return default;
+    }
+
+    var (eg, ok) = err._<ж<multiError>>(ᐧ);
+    if (!ok) {
+        return [err];
+    }
+
+    return appendꓸꓸꓸ((slice<error>)(default), eg.Errors());
 }
 
 partial struct multiError {
     internal atomic.Bool copyNeeded;
     internal slice<error> errors;
 }
+
+internal static errorGroup _ᴛ1ʗ = new multiErrorжerrorGroup(((ж<multiError>)nil));
 
 internal static slice<error> Errors⁔(/*this*/ ж<multiError> Ꮡmerr) {
     ref var merr = ref Ꮡmerr.DerefOrNull();
@@ -79,15 +89,6 @@ internal static @string Error⁔(/*this*/ ж<multiError> Ꮡmerr) {
     @string result = buff.String();
     Ꮡ_bufferPool.Put(buff.OrTypedNil());
     return result;
-}
-
-public static bool Every(error err, error target) {
-    foreach (var (_, e) in range(extractErrors(err))) {
-        if (!errors.Is(e, target)) {
-            return false;
-        }
-    }
-    return true;
 }
 
 internal static partial void Format⁔(/*this*/ ref multiError merr, fmt.State f, rune c) {
@@ -227,7 +228,7 @@ public static error Append(error left, error right) {
     }}
 
     var (_, ok) = right._<ж<multiError>>(ᐧ); if (!ok) {
-        var (l, okΔ1) = left._<ж<multiError>>(ᐧ); if (okΔ1 && !l.ᏑcopyNeeded.Swap(true)) {
+        var (l, okΔ1) = left._<ж<multiError>>(ᐧ); if (okΔ1 && !l.copyNeeded.Swap(true)) {
             var errs = append(l.errors, right);
             return new multiErrorжerror(Ꮡ(new multiError(errors: errs)));
         } else if (!okΔ1) {
