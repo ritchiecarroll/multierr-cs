@@ -7,14 +7,14 @@ comparison, and written beside the conversion: it is not a row of go2cs's standa
 
 *Validated 2026-12-31*
 
-**112 matched · 0 disclosed** — Go 1.26.12, `linux/amd64`, converted package
+**123 matched · 0 disclosed** — Go 1.26.12, `linux/amd64`, converted package
 `src/go.uber.org/multierr`.
 
 Measured at `Release` (tiered JIT off), oracle `go version go1.26.12 linux/amd64`, with no controlling terminal.
 
 Both sides were built with `-tags purego,safe,noasm`; the conversion also takes `math_big_pure_go`, which selects math/big's pure-Go arithmetic over its assembly.
 
-Input digest `sha256-a4c0c49e94b1d0d525bd69eea598761dff60f7c3122e727794688f87b923b122`: the package's Go sources, conversion options, target and converter, as its
+Input digest `sha256-5d202efe410b28ed8a54273ef29b6ca4c7e58d43d65e01f088139ef628d32e65`: the package's Go sources, conversion options, target and converter, as its
 project records them (`GoInputDigest`).
 
 ## Verdicts
@@ -112,6 +112,7 @@ project records them (`GoInputDigest`).
 | `TestErrors/6/Errors()` | pass | pass |
 | `TestErrors/6/errorGroup` | pass | pass |
 | `TestErrors/6/multiError` | pass | pass |
+| `TestErrorsOnErrorsJoin` | pass | pass |
 | `TestErrorsSliceIsImmutable` | pass | pass |
 | `TestErrorsWrapping` | pass | pass |
 | `TestErrorsWrapping/left` | pass | pass |
@@ -132,6 +133,16 @@ project records them (`GoInputDigest`).
 | `TestErrorsWrappingSameType` | pass | pass |
 | `TestErrorsWrappingSameType/As_returns_first` | pass | pass |
 | `TestErrorsWrappingSameType/Is_matches_all` | pass | pass |
+| `TestEvery` | pass | pass |
+| `TestEvery/all_match` | pass | pass |
+| `TestEvery/multiErr_w_multiErr_target` | pass | pass |
+| `TestEvery/not_multiErr_w_multiErr_target` | pass | pass |
+| `TestEvery/not_multiErrs_and_non_equal` | pass | pass |
+| `TestEvery/not_multiErrs_but_equal` | pass | pass |
+| `TestEvery/one_matches` | pass | pass |
+| `TestEveryWithErrorsJoin` | pass | pass |
+| `TestEveryWithErrorsJoin/all_match` | pass | pass |
+| `TestEveryWithErrorsJoin/one_matches` | pass | pass |
 | `TestNilMultierror` | pass | pass |
 
 ## Excluded declarations

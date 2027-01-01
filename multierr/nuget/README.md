@@ -2,12 +2,12 @@
 
 [//]: # (nugetgo:generated:begin)
 
-> unofficial go2cs C# conversion of [go.uber.org/multierr](https://pkg.go.dev/go.uber.org/multierr@v1.10.0) v1.10.0, built on the Go 1.26.12 standard library; not affiliated with or endorsed by Uber Technologies, Inc. or the Go project. Security: the Go standard library this package is built on includes no Go security fixes released after Go 1.26.12; review before any production use.
+> unofficial go2cs C# conversion of [go.uber.org/multierr](https://pkg.go.dev/go.uber.org/multierr@v1.11.0) v1.11.0, built on the Go 1.26.12 standard library; not affiliated with or endorsed by Uber Technologies, Inc. or the Go project. Security: the Go standard library this package is built on includes no Go security fixes released after Go 1.26.12; review before any production use.
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-112_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.10.0.2/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.10.0.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.10.0.2)\
-[![Go module](https://img.shields.io/badge/Go_module-@v1.10.0-00ADD8?logo=go)](https://pkg.go.dev/go.uber.org/multierr@v1.10.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-123_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.11.0.2/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.11.0.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.11.0.2)\
+[![Go module](https://img.shields.io/badge/Go_module-@v1.11.0-00ADD8?logo=go)](https://pkg.go.dev/go.uber.org/multierr@v1.11.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
-Converted from [go.uber.org/multierr](https://pkg.go.dev/go.uber.org/multierr@v1.10.0) source to C# in [ritchiecarroll/multierr-cs](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.10.0.2); licensed under MIT — see [LICENSE.txt](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.10.0.2/LICENSE.txt).
+Converted from [go.uber.org/multierr](https://pkg.go.dev/go.uber.org/multierr@v1.11.0) source to C# in [ritchiecarroll/multierr-cs](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.11.0.2); licensed under MIT — see [LICENSE.txt](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.11.0.2/LICENSE.txt).
 
 This package is compiled against the go2cs standard-library packages at release 1.26.12.3: use it with that release of them. A later release that changes a package's public shape needs this package's rebuild for that release.
 
@@ -75,7 +75,7 @@ With the .NET 10 SDK and git (the tool brings the Go it works with):
 
 ```
 dotnet tool install -g go2cs
-git clone --branch v1.10.0 https://github.com/uber-go/multierr
+git clone --branch v1.11.0 https://github.com/uber-go/multierr
 cd multierr
 go2cs -recurse=nuget . ../multierr-converted
 ```

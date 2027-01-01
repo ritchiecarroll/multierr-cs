@@ -1,7 +1,7 @@
 # multierr-cs
 
-[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-112_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.10.0.2/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.10.0.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.10.0.2)
-[![Go module](https://img.shields.io/badge/Go_module-@v1.10.0-00ADD8?logo=go)](https://pkg.go.dev/go.uber.org/multierr@v1.10.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
+[![converted by go2cs](https://cdn.jsdelivr.net/gh/ritchiecarroll/go2cs@master/docs/images/go2cs-badge.svg)](https://go2cs.net) [![Tests](https://img.shields.io/badge/Tests-123_matched_%2F_0_disclosed-brightgreen?logo=go)](https://github.com/ritchiecarroll/multierr-cs/blob/nuget-1.11.0.2/VALIDATION.md) [![C# Source](https://img.shields.io/badge/C%23_Source-@1.11.0.2-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.11.0.2)
+[![Go module](https://img.shields.io/badge/Go_module-@v1.11.0-00ADD8?logo=go)](https://pkg.go.dev/go.uber.org/multierr@v1.11.0) [![go2cs](https://img.shields.io/badge/go2cs-@1.26.12.3-512BD4?logo=dotnet)](https://github.com/ritchiecarroll/go2cs/tree/nuget-1.26.12.3)
 
 [go.uber.org/multierr](https://github.com/uber-go/multierr), a Go package that joins several errors into one,
 converted to C# by [go2cs](https://github.com/ritchiecarroll/go2cs) and published on NuGet as
@@ -57,7 +57,7 @@ issues](https://go2cs.net/KnownIssues.html) lists what is known, with ways aroun
 ## What was tested
 
 Go's own tests of the module, converted to C# and compared test by test with `go test` on linux/amd64 on 2026-12-31,
-with go2cs 1.26.12.3: **112 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
+with go2cs 1.26.12.3: **123 matched, 0 disclosed**. A disclosed test is one that differs from Go for a known reason,
 which its proof page gives.
 
 [VALIDATION.md](VALIDATION.md) has the counts for each Go package and links the proof pages. Benchmarks and Go's
@@ -67,13 +67,13 @@ runnable examples are not run. The tests have not been compared on Windows or ma
 
 | | |
 |:--|:--|
-| Go module | `go.uber.org/multierr` v1.10.0 |
-| Checksum | `h1:S0h4aNzvfcFsC3dRF1jLoaov7oRaKqRGC/pUEJ2yvPQ=` |
-| NuGet package | 1.10.0.2, from the tag [nuget-1.10.0.2](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.10.0.2) |
+| Go module | `go.uber.org/multierr` v1.11.0 |
+| Checksum | `h1:blXXJkSxSSfBVBlC76pxqeO+LN3aDfLQo+309xJstO0=` |
+| NuGet package | 1.11.0.2, from the tag [nuget-1.11.0.2](https://github.com/ritchiecarroll/multierr-cs/tree/nuget-1.11.0.2) |
 | go2cs | 1.26.12.3 |
 | Go standard library | Go 1.26.12 |
 
-A rebuild of the same Go version adds a fourth, revision part: `1.10.0.N`, where N counts up from 1. The package holds
+A rebuild of the same Go version adds a fourth, revision part: `1.11.0.N`, where N counts up from 1. The package holds
 one assembly. Its builds are equal on every platform, so it carries one set.
 
 ## Differences and limits
@@ -95,7 +95,7 @@ You need the .NET 10 SDK and git. The tool brings the Go it works with.
 
 ```
 dotnet tool install -g go2cs --version 1.26.12.3
-git clone --branch v1.10.0 https://github.com/uber-go/multierr
+git clone --branch v1.11.0 https://github.com/uber-go/multierr
 cd multierr
 go2cs -recurse=nuget . ../multierr-converted
 ```
@@ -132,7 +132,7 @@ pins the go2cs standard-library release the package was built against; without i
 
 Converted with `go2cs -recurse=nuget -platforms linux/amd64` at go2cs commit `8286790499`, against the `go.*` packages
 of release 1.26.12.3. Built and packed with the .NET SDK 10.0.405. The module's Go tests were converted and compared
-at the same commit: `go.uber.org/multierr` 112 matched, 0 disclosed. The package ships that report as `VALIDATION.md`.
+at the same commit: `go.uber.org/multierr` 123 matched, 0 disclosed. The package ships that report as `VALIDATION.md`.
 
 ## License and thanks
 
